@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="theme.css"></head><body>
+
+<!-- 1 COVER -->
+<section class="slide">
+  <div class="sk pill pink">A visual guide · 5 slides</div>
+  <h1>How RAG<br>actually <span class="hl yellow">works</span></h1>
+  <p class="lead" style="width:580px">Explained with drawings, one idea per slide. Every new term comes with an example.</p>
+  <div class="stats" style="margin-top:30px">
+    <div class="stat"><i>4</i><span>steps you'll finally get</span></div>
+    <div class="stat"><i>8</i><span>architectures, drawn simply</span></div>
+    <div class="stat"><i>1</i><span>cheat sheet to pick yours</span></div>
+  </div>
+  <div class="row center" style="margin-top:56px;gap:22px;width:640px;justify-content:space-between;font-size:23px">
+    <div><img class="icon" src="icons/user-question.svg"><br>your question</div><span class="note">→</span>
+    <div><img class="icon" src="icons/search.svg"><br>search</div><span class="note">→</span>
+    <div><img class="icon" src="icons/book.svg"><br>your docs</div><span class="note">→</span>
+    <div><img class="icon" src="icons/check.svg"><br>answer</div>
+  </div>
+  <img class="mascot" src="mascot/wave.png" style="right:20px;top:330px;height:820px">
+  <div class="footer" style="border:0"><img src="mascot/avatar.png"><b>Your Name</b><span class="note" style="margin-left:auto;color:#d4577f">swipe →</span></div>
+</section>
+
+<!-- 2 FOUR CARDS -->
+<section class="slide">
+  <div class="sk pill red">The problem</div>
+  <h2>4 ways a plain LLM lets you down</h2>
+  <p class="lead">None of these are bugs you can patch. They come from how the model is built.</p>
+  <div class="body">
+    <div class="grid2">
+      <div class="sk card pink"><img class="icon" src="icons/bubble-question.svg"><h3>It makes things up</h3><p>Invents facts and citations with the same confidence as true ones.</p><p class="quote">"Refunds take 30 days." (It's 14.)</p></div>
+      <div class="sk card orange"><img class="icon" src="icons/calendar-crossed.svg"><h3>Its knowledge is frozen</h3><p>Training stopped at a date. Anything newer doesn't exist for it.</p><p class="quote">"What happened yesterday?"</p></div>
+      <div class="sk card blue"><img class="icon" src="icons/lock.svg"><h3>It can't see your data</h3><p>Your PDFs, wiki and tickets were never in its training set.</p><p class="quote">"What's our leave policy?"</p></div>
+      <div class="sk card green"><img class="icon" src="icons/receipt.svg"><h3>It shows no receipts</h3><p>It can't tell you where an answer came from.</p><p class="quote">"Source? Trust me."</p></div>
+    </div>
+    <p class="note center">RAG fixes all four with one simple idea.</p>
+  </div>
+  <div class="source">Source: Huang et al. 2023, arXiv:2311.05232</div>
+  <div class="footer"><img src="mascot/avatar.png">Your Name · Series title<span class="page">2 / 5</span>swipe →</div>
+</section>
+
+<!-- 3 STEPS -->
+<section class="slide">
+  <div class="sk pill green">The idea</div>
+  <h2>The fix: let the model<br><span class="hl green">open the book</span></h2>
+  <p class="lead">We look up the right pages first and hand them over with the question.</p>
+  <div class="body">
+    <div class="row"><div class="sk disc blue">R</div><img class="icon" src="icons/search.svg"><div><h3 style="color:#4479d0">Retrieve</h3><p>Search your documents for matching passages.</p></div></div>
+    <svg width="80" height="50" data-arrow="40,0 40,48"></svg>
+    <div class="row"><div class="sk disc green">A</div><img class="icon" src="icons/note-pencil.svg"><div><h3 style="color:#4e9f50">Augment</h3><p>Paste those passages into the prompt.</p></div></div>
+    <svg width="80" height="50" data-arrow="40,0 40,48"></svg>
+    <div class="row"><div class="sk disc purple">G</div><img class="icon" src="icons/brain.svg"><div><h3 style="color:#8462d6">Generate</h3><p>The LLM writes the answer and says which passages it used.</p></div></div>
+    <div class="sk callout yellow" style="margin-top:24px">Same student, same brain. The textbook is just open now. <b>No retraining.</b></div>
+  </div>
+  <div class="source">Source: Lewis et al. 2020, arXiv:2005.11401</div>
+  <div class="footer"><img src="mascot/avatar.png">Your Name · Series title<span class="page">3 / 5</span>swipe →</div>
+</section>
+
+<!-- 4 CHEAT SHEET -->
+<section class="slide">
+  <div class="sk pill pink">Cheat sheet · save it</div>
+  <h2>Which one do I actually need?</h2>
+  <p class="lead">Find your situation. Most projects only need the first match.</p>
+  <div class="body">
+    <div class="row"><div class="sk card white row" style="flex:1"><div class="sk disc yellow" style="width:56px;height:56px;font-size:24px">IF</div>Your knowledge is small and rarely changes</div><svg width="40" height="20" data-arrow="0,10 38,10"></svg><div class="sk card grey row" style="width:320px"><img class="icon" style="width:44px;height:44px" src="icons/documents.svg">Long context</div></div>
+    <div class="row"><div class="sk card white row" style="flex:1"><div class="sk disc yellow" style="width:56px;height:56px;font-size:24px">IF</div>Queries mix exact codes with normal phrasing</div><svg width="40" height="20" data-arrow="0,10 38,10"></svg><div class="sk card blue row" style="width:320px"><img class="icon" style="width:44px;height:44px" src="icons/search.svg">Hybrid search</div></div>
+    <div class="row"><div class="sk card white row" style="flex:1"><div class="sk disc yellow" style="width:56px;height:56px;font-size:24px">IF</div>Questions are about links or the big picture</div><svg width="40" height="20" data-arrow="0,10 38,10"></svg><div class="sk card pink row" style="width:320px"><img class="icon" style="width:44px;height:44px" src="icons/graph.svg">GraphRAG</div></div>
+    <p class="note">Start simple. Measure. Add complexity only where tests show it fails.</p>
+  </div>
+  <div class="footer"><img src="mascot/avatar.png">Your Name · Series title<span class="page">4 / 5</span>swipe →</div>
+</section>
+
+<!-- 5 CLOSING / CTA -->
+<section class="slide">
+  <h1 style="font-size:84px;line-height:1.08;margin-top:20px">Every good<br>answer starts<br>with finding the<br><span class="hl yellow">right passage.</span></h1>
+  <p class="lead" style="width:560px;margin-top:24px">I'm Your Name. I teach this from zero: see it first, then prove it in code.</p>
+  <div class="col" style="margin-top:44px;gap:30px">
+    <div class="row"><img class="icon" style="width:40px;height:40px" src="icons/repost.svg">Repost it for your team</div>
+    <div class="row"><img class="icon" style="width:40px;height:40px" src="icons/bookmark.svg">Save it for your next build</div>
+    <div class="row"><img class="icon" style="width:40px;height:40px" src="icons/follow.svg">Follow for the next drawing</div>
+    <div class="row"><img class="icon" style="width:40px;height:40px" src="icons/youtube.svg">YouTube: @yourhandle</div>
+  </div>
+  <img class="mascot" src="mascot/cheer.png" style="right:30px;bottom:110px;height:680px">
+</section>
+
+<script src="sketch.js"></script>
+</body></html>
